@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Flask Application Instructions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        ul {
+            list-style: disc;
+            padding-left: 20px;
+        }
+        form {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        input[type="text"], input[type="file"], select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            background: #5cb85c;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background: #4cae4c;
+        }
+        img {
+            margin-top: 10px;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Flask Application</h1>
+    <pre>{{ instructions }}</pre>
+
+    <h2>Supported Image Output Types</h2>
+    <ul>
+        {% for type in output_types %}
+        <li>{{ type }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Image Conversion:</h3>
+    <form action="/convert" method="POST" enctype="multipart/form-data">
+        <label>Upload Image:</label><br>
+        <input type="file" name="image" required><br><br>
+
+        <label>Select Output Format:</label><br>
+        <select name="output_type" required>
+            {% for type in output_types %}
+            <option value="{{ type }}">{{ type }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <input type="submit" value="Convert">
+    </form>
+
+    {% if converted_image %}
+    <h3>Converted Image</h3>
+    <p><a href="{{ url_for('static', filename=converted_image) }}" download>Download the converted image</a></p>
+    <img src="{{ url_for('static', filename=converted_image) }}" alt="Converted Image">
+    {% endif %}
+
+    <h3>Get a Joke:</h3>
+    <form action="/joke" method="GET">
+        <label>Select Language for the Joke:</label><br>
+        <select name="language" required>
+            {% for language in joke_languages %}
+            <option value="{{ language }}">{{ language }}</option>
+            {% endfor %}
+        </select><br><br>
+        <input type="submit" value="Get Joke">
+    </form>
+
+    {% if joke %}
+    <h3>Your Joke:</h3>
+    <p>{{ joke }}</p>
+    {% endif %}
+</body>
+</html>
